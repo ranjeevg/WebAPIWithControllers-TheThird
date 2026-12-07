@@ -80,7 +80,7 @@ public sealed class OpenMeteoService(IHttpClientFactory _factory) : IWeatherServ
                 as ICollection<float>;
             
             return response as OpenMeteoAPIResponse
-                ?? throw new Exception("No data returned.");
+                ?? throw new Exception("No data returned."); 
             
             // call private method to save this to the local PostgreSQL instance. 
         }
