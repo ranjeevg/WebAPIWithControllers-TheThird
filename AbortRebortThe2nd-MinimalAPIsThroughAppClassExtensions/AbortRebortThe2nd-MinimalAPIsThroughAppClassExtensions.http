@@ -1,0 +1,11 @@
+@AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions_HostAddress = http://localhost:5013
+
+GET {{AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
