@@ -1,0 +1,41 @@
+using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
+using Microsoft.AspNetCore.Http.HttpResults;
+using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
+
+namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Extensions;
+
+public static class WeatherEndpoints
+{
+    /// <summary>
+    /// Handles mapping the APIs in this slice of the architecture, also keeping Program.cs clean.
+    /// </summary>
+    /// <param name="app"></param>
+    /// <returns></returns>
+    public static RouteGroupBuilder MapWeatherEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/weather")
+            .WithTags("WeatherForecasts");
+        
+        // add routes to group following the pattern below
+        // ' group.MapGet("<route>", <async Task delegate>); '
+        group.MapGet("/GetWeatherForecast", GetWeatherForecast);
+        
+        // eVenTuaLLy...
+        return group;
+    }
+
+    /// <summary>
+    /// Getting the forecast for a specified lat-long pair,
+    /// <br />
+    /// and optionally a timezone string.
+    /// </summary>
+    /// <returns></returns>
+    private static async Task<IResult> GetWeatherForecast(IWeatherService weatherService)
+    {
+        var data = await weatherService.GetWeatherForecast(49.1030268, -122.8486433);
+
+        return data is null
+            ? Results.NotFound(data)
+            : Results.Ok(data);
+    }
+}

@@ -1,8 +1,24 @@
+using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Extensions;
+using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// services per feature/slice
+builder.Services.AddScoped<IWeatherService, OpenMeteoService>();
+
+// add keyed HTTP client factory
+builder.Services.AddHttpClient<IWeatherService, OpenMeteoService>("weatherForecastService", client => 
+{
+    client.BaseAddress = new Uri("https://api.open-meteo.com/v1/forecast");
+    client.DefaultRequestHeaders.Add("Accept", "application/vnd.github.v3+json");
+    client.DefaultRequestHeaders.Add("User-Agent", "DotNet11App");
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
+
 
 var app = builder.Build();
 
@@ -14,28 +30,5 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-    {
-        var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-            .ToArray();
-        return forecast;
-    })
-    .WithName("GetWeatherForecast");
-
-app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+// to add in API endpoints by feature group here
+app.MapWeatherEndpoints();

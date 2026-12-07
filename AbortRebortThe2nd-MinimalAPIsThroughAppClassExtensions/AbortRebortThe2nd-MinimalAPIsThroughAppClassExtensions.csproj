@@ -19,9 +19,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Weather\Data\Models\" />
+      <Folder Include="Weather\Data\DbConnections\" />
       <Folder Include="Weather\Endpoints\" />
-      <Folder Include="Weather\Services\" />
     </ItemGroup>
 
 </Project>
