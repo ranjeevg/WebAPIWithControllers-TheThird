@@ -87,7 +87,7 @@ public sealed class OpenMeteoService(IHttpClientFactory _factory) : IWeatherServ
         // for debugging purposes only.
         catch (Exception e)
         {
-            throw new (e.Message);
+            throw new (e.Message); 
         }
     }
 
