@@ -32,3 +32,5 @@ app.UseHttpsRedirection();
 
 // to add in API endpoints by feature group here
 app.MapWeatherEndpoints();
+
+app.Run();
