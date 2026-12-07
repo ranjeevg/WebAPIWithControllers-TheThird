@@ -67,17 +67,6 @@ public sealed class OpenMeteoService(IHttpClientFactory _factory) : IWeatherServ
 
             // manipulate CompressedData from the API response
             ICollection<WeatherResponseDatum> compressedData = [];
-
-            var timeData = response.Hourly.time
-                as ICollection<DateTime>;
-            var tempData = response.Hourly.temperature_2m 
-                as ICollection<float>;
-            var precipitationData = response.Hourly.precipitation
-                as ICollection<float>;
-            var rainfallData = response.Hourly.rain 
-                as ICollection<float>;
-            var snowfallData = response.Hourly.snowfall
-                as ICollection<float>;
             
             return response as OpenMeteoAPIResponse
                 ?? throw new Exception("No data returned."); 

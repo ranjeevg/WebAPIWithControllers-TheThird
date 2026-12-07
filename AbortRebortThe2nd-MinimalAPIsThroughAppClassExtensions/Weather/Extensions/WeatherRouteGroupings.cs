@@ -18,7 +18,8 @@ public static class WeatherEndpoints
         
         // add routes to group following the pattern below
         // ' group.MapGet("<route>", <async Task delegate>); '
-        group.MapGet("/GetWeatherForecast", GetWeatherForecast);
+        group.MapGet("/getweatherforecast", GetWeatherForecast)
+            .WithName("GetWeatherForecast");
         
         // eVenTuaLLy...
         return group;
