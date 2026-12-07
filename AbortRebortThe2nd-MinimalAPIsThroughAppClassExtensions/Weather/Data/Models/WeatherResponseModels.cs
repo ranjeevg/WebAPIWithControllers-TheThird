@@ -31,6 +31,7 @@ public sealed record WeatherResponseDatum(
 /// </summary>
 public sealed class IndividualWeatherData
 {
+    public IndividualWeatherData() {}
     // primary and foreign keys
     public long WeatherResponseID { get; set; }
 
@@ -50,6 +51,9 @@ public sealed class IndividualWeatherData
 /// </summary>
 public sealed record UnitsUsed
 {
+    // default constructor
+    public UnitsUsed() {}
+    
     // primary and foreign keys
     public long WeatherResponseID { get; set; }
 
@@ -66,6 +70,8 @@ public sealed record UnitsUsed
     
 public sealed class OpenMeteoAPIResponse
 {
+    public OpenMeteoAPIResponse() {}
+    
     // public and private keys
     public long WeatherResponseID { get; set; }
     public long IndividualWeatherDataInstanceID { get; set; }
