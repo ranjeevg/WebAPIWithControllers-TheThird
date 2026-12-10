@@ -14,14 +14,29 @@ public sealed record WeatherAPIQueryParams
 }
 
 /// <summary>
+/// An interface for a service to get weather data based on lat/long coordinates.
+/// </summary>
+public interface IWeatherService
+{
+    HttpClient Client { get; init; }
+
+    Task<OpenMeteoAPIResponse> GetWeatherForecast(
+        double _lat,
+        double _long,
+        string timezone = "UTC-0700",
+        string apiRequestParams = "temperature_2m,rain,snowfall"
+    );
+}
+
+/// <summary>
 /// This is what we want to write to the DB. ICollections of these.
 /// </summary>
 public sealed record WeatherResponseDatum(
-    DateTime time,
-    float? temperature_2m,
-    float? precipitation,
-    float? rain,
-    float? snowfall
+    DateTime Time,
+    float? Temperature2m,
+    float? Precipitation,
+    float? Rain,
+    float? Snowfall
 );
 
 /// <summary>
@@ -33,17 +48,19 @@ public sealed class IndividualWeatherData
 {
     public IndividualWeatherData() {}
     // primary and foreign keys
-    public long WeatherResponseID { get; set; }
+    public long WeatherResponseID { get; init; }
 
     // the 'x-axis', as it were.
-    public ICollection<DateTime> time { get; set; } = [];
+    // specific jsonpropertyname attribute specified because time is a data type on postgresql - other values don't have that complication
+    [JsonPropertyName("time")]
+    public ICollection<DateTime> time_datum { get; init; } = [];
 
     // each of these can be considered a 'y-axis' for the 'x-axis' above.
     // (each collection name corresponds to a param passed in the URI for the API call)
-    public ICollection<float>? temperature_2m { get; set; }
-    public ICollection<float>? precipitation { get; set; }
-    public ICollection<float>? rain { get; set; }
-    public ICollection<float>? snowfall { get; set; }
+    public ICollection<float>? temperature_2m { get; init; }
+    public ICollection<float>? precipitation { get; init; }
+    public ICollection<float>? rain { get; init; }
+    public ICollection<float>? snowfall { get; init; }
 }
 
 /// <summary>
@@ -55,43 +72,45 @@ public sealed record UnitsUsed
     public UnitsUsed() {}
     
     // primary and foreign keys
-    public long WeatherResponseID { get; set; }
+    public long WeatherResponseID { get; init; }
 
-    public string? time { get; set; } 
+    public string? time { get; init; } 
     
-    public string? temperature_2m { get; set; }
+    public string? temperature_2m { get; init; }
         
-    public string? rain { get; set; }
+    public string? rain { get; init; }
         
-    public string? snowfall { get; set; }
+    public string? snowfall { get; init; }
         
 }
 
-    
+///<summary>
+/// The weather forecast response model.
+/// </summary>
 public sealed class OpenMeteoAPIResponse
 {
     public OpenMeteoAPIResponse() {}
     
     // public and private keys
-    public long WeatherResponseID { get; set; }
-    public long IndividualWeatherDataInstanceID { get; set; }
-    public long UnitsUsedID { get; set; }
+    public long WeatherResponseID { get; init; }
+    public long IndividualWeatherDataInstanceID { get; init; }
+    public long UnitsUsedID { get; init; }
 
-    public double Latitude { get; set; }
-    public double Longitude { get; set; }
-    public string? Timezone { get; set; }
+    public double Latitude { get; init; }
+    public double Longitude { get; init; }
+    public string? Timezone { get; init; }
         = "UTC-7";
 
     /// <summary>
     /// An object representing the units used for each array of data 
     /// matched by name to the query results array in question.
     /// </summary>
-    public UnitsUsed HourlyUnits { get; set; }
+    public UnitsUsed HourlyUnits { get; init; }
         = new();
 
     /// <summary>
     /// An object with response arrays for each category queried, including a 'time' collection as a shared X-axis.
     /// </summary>
-    public IndividualWeatherData Hourly { get; set; } 
+    public IndividualWeatherData Hourly { get; init; } 
         = new();    
 }

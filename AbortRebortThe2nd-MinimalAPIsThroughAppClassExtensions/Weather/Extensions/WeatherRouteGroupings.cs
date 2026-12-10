@@ -1,6 +1,5 @@
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
-using Microsoft.AspNetCore.Http.HttpResults;
-using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Extensions;
 
@@ -31,12 +30,12 @@ public static class WeatherEndpoints
     /// and optionally a timezone string.
     /// </summary>
     /// <returns></returns>
-    private static async Task<IResult> GetWeatherForecast(IWeatherService weatherService)
+    private static async Task<IResult> GetWeatherForecast([FromServices] IWeatherService weatherService)
     {
-        var data = await weatherService.GetWeatherForecast(49.1030268, -122.8486433);
+        var response = await weatherService.GetWeatherForecast(49.1030268, -122.8486433);
 
-        return data is null
-            ? Results.NotFound(data)
-            : Results.Ok(data);
+        return response is null
+            ? Results.NotFound(response)
+            : Results.Ok(response);
     }
 }

@@ -1,28 +1,9 @@
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
-
 namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
-
-/// <summary>
-/// An interface for a service to get weather data based on lat/long coordinates.
-/// </summary>
-public interface IWeatherService
-
-{
-    HttpClient Client { get; set; }
-
-    Task<OpenMeteoAPIResponse> GetWeatherForecast(
-        double _lat,
-        double _long,
-        string timezone = "UTC-0700",
-        string apiRequestParams = "temperature_2m,rain,snowfall"
-    );
-}
 
 public sealed class OpenMeteoService(IHttpClientFactory _factory) : IWeatherService
 {
     public HttpClient Client { get; set; }
-        = _factory.CreateClient("weatherForecastService");
-
     public async Task<OpenMeteoAPIResponse> GetWeatherForecast(
         double latitude,
         double longitude,
@@ -31,7 +12,8 @@ public sealed class OpenMeteoService(IHttpClientFactory _factory) : IWeatherServ
     )
 
     {
-        if (Client is null || Client.BaseAddress is null)
+        Client = _factory.CreateClient("weatherForecastService")
+            ?? 
             throw new Exception("HTTP Client not initialized.");
 
         // cancellation token
@@ -68,10 +50,10 @@ public sealed class OpenMeteoService(IHttpClientFactory _factory) : IWeatherServ
             // manipulate CompressedData from the API response
             ICollection<WeatherResponseDatum> compressedData = [];
             
+            // call private method to save this to the local PostgreSQL instance. 
+            
             return response as OpenMeteoAPIResponse
                 ?? throw new Exception("No data returned."); 
-            
-            // call private method to save this to the local PostgreSQL instance. 
         }
         // for debugging purposes only.
         catch (Exception e)

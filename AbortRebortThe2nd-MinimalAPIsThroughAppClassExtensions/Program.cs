@@ -1,4 +1,5 @@
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Extensions;
+using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,7 +17,7 @@ builder.Services.AddHttpClient<IWeatherService, OpenMeteoService>("weatherForeca
     client.BaseAddress = new Uri("https://api.open-meteo.com/v1/forecast");
     client.DefaultRequestHeaders.Add("Accept", "application/vnd.github.v3+json");
     client.DefaultRequestHeaders.Add("User-Agent", "DotNet11App");
-    client.Timeout = TimeSpan.FromSeconds(10);
+    client.Timeout = TimeSpan.FromSeconds(30);
 });
 
 
