@@ -18,7 +18,7 @@ public sealed record WeatherAPIQueryParams
 /// </summary>
 public interface IWeatherService
 {
-    HttpClient Client { get; init; }
+    HttpClient Client { get; set; }
 
     Task<OpenMeteoAPIResponse> GetWeatherForecast(
         double _lat,

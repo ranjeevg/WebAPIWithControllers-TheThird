@@ -1,21 +1,21 @@
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
 namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
 
-public sealed class OpenMeteoService(IHttpClientFactory _factory) : IWeatherService
+public sealed class OpenMeteoService([FromKeyedServices("weatherForecastService")] HttpClient _client) 
+    : IWeatherService
 {
     public HttpClient Client { get; set; }
+        = _client;
+
     public async Task<OpenMeteoAPIResponse> GetWeatherForecast(
         double latitude,
         double longitude,
         string timezone = "UTC-0700",
-        string apiRequestParams = "temperature_2m,rain,snowfall"
-    )
-
+        string apiRequestParams = "temperature_2m,rain,snowfall")
     {
-        Client = _factory.CreateClient("weatherForecastService")
-            ?? 
-            throw new Exception("HTTP Client not initialized.");
-
+        if ((Client as HttpClient) is null)
+            return new OpenMeteoAPIResponse();
+        
         // cancellation token
         CancellationToken token = CancellationToken.None;
         token.ThrowIfCancellationRequested();
@@ -47,8 +47,7 @@ public sealed class OpenMeteoService(IHttpClientFactory _factory) : IWeatherServ
             if (response is null)
                 return new OpenMeteoAPIResponse();
 
-            // manipulate CompressedData from the API response
-            ICollection<WeatherResponseDatum> compressedData = [];
+            // call the service method to write to DB here
             
             // call private method to save this to the local PostgreSQL instance. 
             
