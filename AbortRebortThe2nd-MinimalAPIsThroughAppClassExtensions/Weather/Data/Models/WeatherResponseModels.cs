@@ -3,10 +3,7 @@ using System.Collections.Generic;
 using System.Net.Http.Headers;
 using Microsoft.AspNetCore.Mvc;
 
-namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions
-    .Weather
-    .Data
-    .Models;
+namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
 
 public sealed record WeatherAPIQueryParams
 {
@@ -32,7 +29,7 @@ public interface IWeatherService
 /// This is what we want to write to the DB. ICollections of these.
 /// </summary>
 public sealed record WeatherResponseDatum(
-    DateTime Time,
+    DateTime TimeDatum,
     float? Temperature2m,
     float? Precipitation,
     float? Rain,

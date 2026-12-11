@@ -6,10 +6,13 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions</RootNamespace>
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <UserSecretsId>79ed582e-6d0c-405d-bfd5-68b1fe7b45c6</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
     </ItemGroup>
 
     <ItemGroup>
@@ -19,8 +22,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Weather\Data\DbConnections\" />
       <Folder Include="Weather\Endpoints\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Remove="Weather\Data\DbContexts\WeatherResponseDBConfig.cs" />
     </ItemGroup>
 
 </Project>

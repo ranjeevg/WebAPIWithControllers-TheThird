@@ -1,6 +1,8 @@
+using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.DbContexts;
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Extensions;
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +23,13 @@ builder.Services.AddHttpClient<IWeatherService, OpenMeteoService>("weatherForeca
 })
 .AddAsKeyed();
 
+var connectionString = builder.Configuration.GetConnectionString("DbConnString")
+    ?? throw new InvalidOperationException($"Could not get connection string.");
+;
+
+// adding in the DbContext
+builder.Services.AddDbContext<WeatherDataContext>
+    (options => options.UseNpgsql(connectionString));
 
 var app = builder.Build();
 
