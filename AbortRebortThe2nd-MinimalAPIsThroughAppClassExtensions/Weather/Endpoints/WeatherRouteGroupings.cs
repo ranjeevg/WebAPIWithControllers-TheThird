@@ -1,8 +1,9 @@
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
 using Microsoft.AspNetCore.Mvc;
+using System.Net.Http;
 
-namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Extensions;
+namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Endpoints;
 
 public static class WeatherEndpoints
 {
@@ -31,9 +32,13 @@ public static class WeatherEndpoints
     /// and optionally a timezone string.
     /// </summary>
     /// <returns></returns>
-    private static async Task<IResult> GetWeatherForecast([FromServices] IWeatherService weatherService)
+    private static async Task<IResult> GetWeatherForecast(
+        [FromServices] IWeatherService weatherService, [FromKeyedServices("weatherForecastService")] IHttpClientFactory factory)
     {
-        var response = await weatherService.GetWeatherForecast(49.1030268, -122.8486433);
+        
+        
+        var response = await weatherService.GetWeatherForecast
+            (factory,.1030268, -122.8486433);
 
         return (response as OpenMeteoAPIResponse) is null
             ? Results.NotFound(response)

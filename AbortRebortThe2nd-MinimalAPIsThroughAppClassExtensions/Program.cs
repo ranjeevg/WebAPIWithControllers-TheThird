@@ -1,5 +1,5 @@
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.DbContexts;
-using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Extensions;
+using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Endpoints;
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
 using Microsoft.EntityFrameworkCore;
@@ -11,10 +11,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 // services per feature/slice
-builder.Services.AddScoped<IWeatherService, OpenMeteoService>();
+// since it's basically a glorified HTTPClient FOR A SINGLE PERSON, best to leave it as a singleton.
+// (note: the 
+builder.Services.AddSingleton<IWeatherService, OpenMeteoService>();
 
 // add keyed HTTP client
-builder.Services.AddHttpClient<IWeatherService, OpenMeteoService>("weatherForecastService", client => 
+builder.Services.AddHttpClient("weatherForecastService", client => 
 {
     client.BaseAddress = new Uri("https://api.open-meteo.com/v1/forecast");
     client.DefaultRequestHeaders.Add("Accept", "application/vnd.github.v3+json");

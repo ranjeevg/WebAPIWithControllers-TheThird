@@ -1,19 +1,20 @@
 using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models;
 namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
 
-public sealed class OpenMeteoService([FromKeyedServices("weatherForecastService")] HttpClient _client) 
+public sealed class OpenMeteoService
+    ([FromKeyedServices("weatherForecastService")] IHttpClientFactory factory) 
     : IWeatherService
 {
-    public HttpClient Client { get; set; }
-        = _client;
-
     public async Task<OpenMeteoAPIResponse> GetWeatherForecast(
+        IHttpClientFactory factory,
         double latitude,
         double longitude,
         string timezone = "UTC-0700",
         string apiRequestParams = "temperature_2m,rain,snowfall")
     {
-        if ((Client as HttpClient) is null)
+        var _client = factory.CreateClient();
+        
+        if ((_client as HttpClient) is null)
             return new OpenMeteoAPIResponse();
         
         // cancellation token
@@ -35,12 +36,12 @@ public sealed class OpenMeteoService([FromKeyedServices("weatherForecastService"
 
         string paramsStringForUri = String.Join("&", UriParams);
 
-        string APIURI = $"{Client.BaseAddress?.ToString() ?? "NOT FOUND"}" +
+        string APIURI = $"{_client.BaseAddress?.ToString() ?? "NOT FOUND"}" +
             "?" + paramsStringForUri;
 
         try
         {
-            var response = await Client
+            var response = await _client
                 .GetFromJsonAsync<OpenMeteoAPIResponse>($"{APIURI}", token);
 
             // if null, return new object

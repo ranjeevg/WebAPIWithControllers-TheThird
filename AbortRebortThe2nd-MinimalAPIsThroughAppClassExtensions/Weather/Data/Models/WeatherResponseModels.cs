@@ -15,9 +15,8 @@ public sealed record WeatherAPIQueryParams
 /// </summary>
 public interface IWeatherService
 {
-    HttpClient Client { get; set; }
-
     Task<OpenMeteoAPIResponse> GetWeatherForecast(
+        IHttpClientFactory _factory,
         double _lat,
         double _long,
         string timezone = "UTC-0700",
