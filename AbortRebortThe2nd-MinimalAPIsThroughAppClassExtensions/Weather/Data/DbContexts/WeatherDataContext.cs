@@ -34,7 +34,8 @@ public sealed class WeatherDataContext(DbContextOptions<WeatherDataContext> opti
             entity.Property(response => response.Longitude)
                 .HasColumnName("longitude");
             entity.Property(response => response.Timezone)
-                .HasColumnName("timezone_code");
+                .HasColumnName("timezone_code")
+                .HasMaxLength(32);
 
             // including compositions
             entity.HasOne(reference => reference.HourlyUnits)
@@ -55,13 +56,17 @@ public sealed class WeatherDataContext(DbContextOptions<WeatherDataContext> opti
             entity.Property(response => response.WeatherResponseID)
                 .HasColumnName("forecast_header_id");
             entity.Property(response => response.rain)
-                .HasColumnName("rain_units");
+                .HasColumnName("rain_units")
+                .HasMaxLength(8);
             entity.Property((response => response.snowfall))
-                .HasColumnName("snowfall_units");
+                .HasColumnName("snowfall_units")
+                .HasMaxLength(8);
             entity.Property(response => response.temperature_2m)
-                .HasColumnName("temperature_2m_units");
+                .HasColumnName("temperature_2m_units")
+                .HasMaxLength(8);
             entity.Property(response => response.time)
-                .HasColumnName("time_units");
+                .HasColumnName("time_units")
+                .HasMaxLength(16);
         });
 
         modelBuilder.Entity<IndividualWeatherData>(entity =>

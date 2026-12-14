@@ -2,20 +2,18 @@ using AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Data.Models
 namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Services;
 
 public sealed class OpenMeteoService
-    ([FromKeyedServices("weatherForecastService")] IHttpClientFactory factory) 
+    ([FromKeyedServices(WeatherSliceConstants.KeyedClientName)] IHttpClientFactory factory) 
     : IWeatherService
 {
     public async Task<OpenMeteoAPIResponse> GetWeatherForecast(
-        IHttpClientFactory factory,
+        IHttpClientFactory _factory,
         double latitude,
         double longitude,
         string timezone = "UTC-0700",
         string apiRequestParams = "temperature_2m,rain,snowfall")
     {
+        // ask the HttpClientFactory for a configured and ready client
         var _client = factory.CreateClient();
-        
-        if ((_client as HttpClient) is null)
-            return new OpenMeteoAPIResponse();
         
         // cancellation token
         CancellationToken token = CancellationToken.None;
