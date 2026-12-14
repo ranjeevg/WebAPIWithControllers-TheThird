@@ -22,7 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Weather\Endpoints\" />
+      <Folder Include="Weather\Extensions\" />
     </ItemGroup>
 
     <ItemGroup>
