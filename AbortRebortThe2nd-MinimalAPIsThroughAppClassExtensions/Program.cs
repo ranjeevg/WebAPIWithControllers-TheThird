@@ -25,7 +25,7 @@ builder.Services.AddHttpClient("weatherForecastService", client =>
 })
 .AddAsKeyed();
 
-var connectionString = builder.Configuration.GetConnectionString("DbConnString")
+var connectionString = builder.Configuration.GetConnectionString("DBConnString")
     ?? throw new InvalidOperationException($"Could not get connection string.");
 ;
 

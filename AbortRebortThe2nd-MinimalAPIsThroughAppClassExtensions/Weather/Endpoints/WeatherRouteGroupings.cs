@@ -5,6 +5,9 @@ using System.Net.Http;
 
 namespace AbortRebortThe2nd_MinimalAPIsThroughAppClassExtensions.Weather.Endpoints;
 
+/// <summary>
+/// A handler for mapping endpoints related to the weather API.
+/// </summary>
 public static class WeatherEndpoints
 {
     /// <summary>
@@ -35,8 +38,7 @@ public static class WeatherEndpoints
     private static async Task<IResult> GetWeatherForecast(
         [FromServices] IWeatherService weatherService, [FromKeyedServices("weatherForecastService")] IHttpClientFactory factory)
     {
-        
-        
+        // passing the factory and the coordinates to the DI-ed WeatherService for a response
         var response = await weatherService.GetWeatherForecast
             (factory,.1030268, -122.8486433);
 
