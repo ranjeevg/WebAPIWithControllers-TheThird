@@ -16,7 +16,8 @@ public sealed record WeatherAPIQueryParams
 public interface IWeatherService
 {
     Task<OpenMeteoAPIResponse> GetWeatherForecast(
-        IHttpClientFactory _factory,
+        [FromKeyedServices(WeatherSliceConstants.KeyedClientName)] 
+            IHttpClientFactory _factory,
         double _lat,
         double _long,
         string timezone = "UTC-0700",

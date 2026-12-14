@@ -12,11 +12,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 // services per feature/slice
-// since it's basically a glorified HTTPClient FOR A SINGLE PERSON, best to leave it as a singleton.
-builder.Services.AddSingleton<IWeatherService, OpenMeteoService>();
+builder.Services.AddTransient<IWeatherService, OpenMeteoService>();
 
 // add keyed HTTP client
-builder.Services.AddHttpClient(WeatherSliceConstants.KeyedClientName, client => 
+builder.Services.AddHttpClient<IWeatherService, OpenMeteoService>(WeatherSliceConstants.KeyedClientName, client => 
 {
     client.BaseAddress = new Uri(WeatherSliceConstants.URI);
     client.DefaultRequestHeaders.Add("Accept", "application/vnd.github.v3+json");
@@ -24,6 +23,8 @@ builder.Services.AddHttpClient(WeatherSliceConstants.KeyedClientName, client =>
     client.Timeout = TimeSpan.FromSeconds(30);
 })
 .AddAsKeyed();
+
+builder.Configuration.AddUserSecrets<Program>();
 
 var connectionString = builder.Configuration.GetConnectionString("DBConnString")
     ?? throw new InvalidOperationException($"Could not get connection string.");

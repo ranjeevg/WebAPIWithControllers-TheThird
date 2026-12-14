@@ -36,7 +36,7 @@ public static class WeatherEndpoints
     /// </summary>
     /// <returns></returns>
     private static async Task<IResult> GetWeatherForecast(
-        [FromServices] IWeatherService weatherService, [FromKeyedServices("weatherForecastService")] IHttpClientFactory factory)
+        [FromServices] IWeatherService weatherService, [FromKeyedServices(WeatherSliceConstants.KeyedClientName)] IHttpClientFactory factory)
     {
         // passing the factory and the coordinates to the DI-ed WeatherService for a response
         var response = await weatherService.GetWeatherForecast
