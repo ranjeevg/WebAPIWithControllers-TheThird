@@ -17,7 +17,7 @@ public static class WeatherEndpoints
     /// <returns></returns>
     public static RouteGroupBuilder MapWeatherEndpoints(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/weather")
+        var group = app.MapGroup(WeatherSliceConstants.URLPrefix)
             .WithTags("WeatherForecasts");
         
         // add routes to group following the pattern below
